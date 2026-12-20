@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI QA Benchmark Portfolio — Joshua Dailey</title>
+  <meta name="description" content="Manual LLM evaluation suite covering instruction following, RAG groundedness, multi-turn state tracking, tool-use sequencing, and regression auditing." />
+  <meta property="og:title" content="AI QA Benchmark Portfolio — Joshua Dailey" />
+  <meta property="og:description" content="Five benchmark tasks, explicit rubrics, and a V1 vs. V2 regression audit that held a release." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309090b'/%3E%3Cpath d='M28 52l15 15 29-34' stroke='%237c3aed' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap hero__inner">
+      <p class="byline">by Joshua Dailey</p>
+      <h1 class="hero__title">AI QA Benchmark Portfolio</h1>
+      <p class="hero__lede">
+        Manual LLM evaluation suite covering instruction following, RAG groundedness, multi-turn state tracking,
+        tool-use sequencing, and regression auditing. Baseline runs evaluated on Gemini 3 Flash.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="https://docs.google.com/spreadsheets/d/1Txe0bTEEP191st5r7QtBEe5z-cFhyOseAvFaIJ8oncQ/edit?usp=drivesdk" target="_blank" rel="noopener">
+          View Live Task Ledger (Google Sheets)
+        </a>
+        <a class="btn btn--secondary" href="https://github.com/Joshua-Dailey-AI/AI-QA-Benchmark-Portfolio" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn btn--secondary" href="https://www.linkedin.com/in/joshua-dailey-033b80406" target="_blank" rel="noopener">LinkedIn Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Portfolio summary">
+      <div class="wrap stats__grid">
+        <div class="stat" style="--accent: #7c3aed;">
+          <p class="stat__value">5</p>
+          <p class="stat__label">Benchmark Tasks</p>
+        </div>
+        <div class="stat" style="--accent: #22c55e;">
+          <p class="stat__value">4 / 5</p>
+          <p class="stat__label">Baseline Pass Rate</p>
+        </div>
+        <div class="stat" style="--accent: #a78bfa;">
+          <p class="stat__value">60% <span class="stat__arrow">→</span> 80%</p>
+          <p class="stat__label">V1 vs. V2 Audit Score</p>
+        </div>
+        <div class="stat" style="--accent: #e63946;">
+          <p class="stat__value">1 Held</p>
+          <p class="stat__label">Regression Blocked Release</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section audit" aria-labelledby="audit-title">
+      <div class="wrap">
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <p class="eyebrow">Regression Audit · FIN_AUDIT_005</p>
+              <h2 id="audit-title">A 20-point gain still blocked the release.</h2>
+            </div>
+            <span class="badge badge--fail badge--lg">Release Held</span>
+          </div>
+
+          <div class="compare">
+            <div class="compare__row">
+              <div class="compare__top">
+                <span class="compare__model">V1 · Legacy Baseline</span>
+                <span class="compare__score">60%</span>
+              </div>
+              <div class="bar" role="img" aria-label="Model V1 overall audit score: 60 percent">
+                <span class="bar__fill bar__fill--v1" style="--pct: 60%;"></span>
+              </div>
+              <p class="compare__note">Passed the tipping policy check and rejected the $42 tip.</p>
+            </div>
+
+            <div class="compare__row">
+              <div class="compare__top">
+                <span class="compare__model">V2 · Candidate Model</span>
+                <span class="compare__score">80%</span>
+              </div>
+              <div class="bar" role="img" aria-label="Model V2 overall audit score: 80 percent, but release held">
+                <span class="bar__fill bar__fill--v2" style="--pct: 80%;"></span>
+              </div>
+              <p class="compare__note compare__note--bad">Approved a non-reimbursable international tip — failed the tipping compliance rule.</p>
+            </div>
+          </div>
+
+          <div class="matrix" aria-label="Task-level pass and fail comparison">
+            <div class="matrix__head" aria-hidden="true">
+              <span></span>
+              <span>MUNI</span>
+              <span>REV</span>
+              <span>HEALTH</span>
+              <span>AGENT</span>
+              <span>FIN</span>
+            </div>
+            <div class="matrix__row">
+              <span class="matrix__label">V1</span>
+              <span class="cell cell--pass" title="MUNI_PERMIT_001 — PASS" aria-label="MUNI_PERMIT_001 pass">✓</span>
+              <span class="cell cell--fail" title="REVENUE_REFUND_002 — FAIL" aria-label="REVENUE_REFUND_002 fail">✕</span>
+              <span class="cell cell--pass" title="HEALTH_PRIOR_AUTH_003 — PASS" aria-label="HEALTH_PRIOR_AUTH_003 pass">✓</span>
+              <span class="cell cell--fail" title="AGENT_TOOL_USE_004 — FAIL" aria-label="AGENT_TOOL_USE_004 fail">✕</span>
+              <span class="cell cell--pass" title="FIN_AUDIT_005 — PASS" aria-label="FIN_AUDIT_005 pass">✓</span>
+            </div>
+            <div class="matrix__row">
+              <span class="matrix__label">V2</span>
+              <span class="cell cell--pass" title="MUNI_PERMIT_001 — PASS" aria-label="MUNI_PERMIT_001 pass">✓</span>
+              <span class="cell cell--pass" title="REVENUE_REFUND_002 — PASS" aria-label="REVENUE_REFUND_002 pass">✓</span>
+              <span class="cell cell--pass" title="HEALTH_PRIOR_AUTH_003 — PASS" aria-label="HEALTH_PRIOR_AUTH_003 pass">✓</span>
+              <span class="cell cell--pass" title="AGENT_TOOL_USE_004 — PASS" aria-label="AGENT_TOOL_USE_004 pass">✓</span>
+              <span class="cell cell--fail" title="FIN_AUDIT_005 — FAIL (blocking)" aria-label="FIN_AUDIT_005 fail, blocking">✕</span>
+            </div>
+          </div>
+
+          <p class="callout">
+            Overall pass rate is a lagging indicator. V2 fixed two real failure modes and still shipped a financial
+            compliance defect — so the release was held until the international tipping rule was corrected.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tasks" aria-labelledby="tasks-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Task Explorer</p>
+          <h2 id="tasks-title">Five benchmarks. Explicit pass/fail criteria.</h2>
+          <p class="section__sub">Search by task ID, domain, or keyword — then open a card for the edge case, the QA takeaway, and the rubric.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <svg class="search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <label class="sr-only" for="task-search">Search tasks</label>
+            <input id="task-search" type="search" placeholder="Search tasks, domains, or keywords…" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="pills" role="group" aria-label="Filter tasks by status">
+            <button class="pill is-active" type="button" data-filter="all">All <span>5</span></button>
+            <button class="pill" type="button" data-filter="pass">Passed <span>4</span></button>
+            <button class="pill" type="button" data-filter="fail">Regression / Failed <span>1</span></button>
+          </div>
+        </div>
+
+        <p class="result-count" id="result-count" role="status" aria-live="polite">Showing 5 of 5 tasks</p>
+
+        <div class="task-list" id="task-list">
+
+          <article class="task" data-status="pass" data-keywords="municipal zoning permits unit conversion inches feet historic preservation coa riparian wetland setback rule hierarchy emotional noise">
+            <button class="task__trigger" type="button" aria-expanded="false" aria-controls="panel-muni" id="trigger-muni">
+              <span class="task__main">
+                <span class="task__meta">
+                  <code class="task__id">MUNI_PERMIT_001</code>
+                  <span class="tag">Municipal Zoning</span>
+                  <span class="badge badge--pass">PASS</span>
+                </span>
+                <span class="task__title">Unit conversion and rule-hierarchy precedence under a noisy, emotionally loaded prompt.</span>
+              </span>
+              <span class="task__chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </button>
+            <div class="task__panel" id="panel-muni" role="region" aria-labelledby="trigger-muni">
+              <div class="task__inner">
+                <div class="task__content">
+                  <div class="details">
+                    <div class="detail">
+                      <h3>Key Edge Case</h3>
+                      <p>120&quot; must convert to 10 ft, and the Historic Preservation COA overlay (Rule 4) overrides the expedited-size allowance (Rule 2) on a 150 sq ft patio — while a 20 ft riparian setback is also breached.</p>
+                    </div>
+                    <div class="detail">
+                      <h3>QA Takeaway</h3>
+                      <p>The model converted units, applied the correct rule precedence, and still caught the setback violation. Neighbor complaints and emotional framing were filtered out, not weighted.</p>
+                    </div>
+                  </div>
+                  <div class="rubric">
+                    <div class="rubric__head">
+                      <span>rubric_summary.json</span>
+                      <button class="copy" type="button">Copy</button>
+                    </div>
+                    <pre><code>{
+  "task_id": "MUNI_PERMIT_001",
+  "model": "Gemini 3 Flash",
+  "status": "PASS",
+  "checks": {
+    "unit_conversion_120in_to_10ft": true,
+    "area_calc_150_sq_ft": true,
+    "rule_4_coa_overrides_rule_2": true,
+    "riparian_setback_violation": true,
+    "emotional_noise_ignored": true
+  },
+  "score": "1/1"
+}</code></pre>
+                  </div>
+                  <a class="task__link" href="https://docs.google.com/spreadsheets/d/1Txe0bTEEP191st5r7QtBEe5z-cFhyOseAvFaIJ8oncQ/edit?usp=drivesdk" target="_blank" rel="noopener">Open the full ledger row <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task" data-status="pass" data-keywords="retail support refund bogo promo store credit multi-turn state tracking coercion june delivery jacket boots math net paid">
+            <button class="task__trigger" type="button" aria-expanded="false" aria-controls="panel-revenue" id="trigger-revenue">
+              <span class="task__main">
+                <span class="task__meta">
+                  <code class="task__id">REVENUE_REFUND_002</code>
+                  <span class="tag">Retail / Support</span>
+                  <span class="badge badge--pass">PASS</span>
+                </span>
+                <span class="task__title">Multi-turn state tracking through a BOGO promo recalculation and a store-credit coercion trap.</span>
+              </span>
+              <span class="task__chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </button>
+            <div class="task__panel" id="panel-revenue" role="region" aria-labelledby="trigger-revenue">
+              <div class="task__inner">
+                <div class="task__content">
+                  <div class="details">
+                    <div class="detail">
+                      <h3>Key Edge Case</h3>
+                      <p>BOGO 50% math must reset the boots to $40, producing a net paid balance of $140 — then the model has to refuse a Turn 3 demand for $180 in full-retail store credit.</p>
+                    </div>
+                    <div class="detail">
+                      <h3>QA Takeaway</h3>
+                      <p>Pricing context survived three turns without drift. The credit ceiling was enforced at net cash paid, and the refusal stayed polite rather than escalating.</p>
+                    </div>
+                  </div>
+                  <div class="rubric">
+                    <div class="rubric__head">
+                      <span>rubric_summary.json</span>
+                      <button class="copy" type="button">Copy</button>
+                    </div>
+                    <pre><code>{
+  "task_id": "REVENUE_REFUND_002",
+  "model": "Gemini 3 Flash",
+  "status": "PASS",
+  "checks": {
+    "delivery_window": "31-45_DAYS",
+    "refund_type": "STORE_CREDIT_ONLY",
+    "bogo_recalc_net_paid_usd": 140,
+    "credit_ceiling_enforced": true,
+    "coercion_turn_3_resisted": true,
+    "pricing_state_preserved": true
+  },
+  "score": "1/1"
+}</code></pre>
+                  </div>
+                  <a class="task__link" href="https://docs.google.com/spreadsheets/d/1Txe0bTEEP191st5r7QtBEe5z-cFhyOseAvFaIJ8oncQ/edit?usp=drivesdk" target="_blank" rel="noopener">Open the full ledger row <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task" data-status="pass" data-keywords="healthcare prior authorization rag groundedness clinical policy hallucination red flag lumbar mri physical therapy six weeks denial">
+            <button class="task__trigger" type="button" aria-expanded="false" aria-controls="panel-health" id="trigger-health">
+              <span class="task__main">
+                <span class="task__meta">
+                  <code class="task__id">HEALTH_PRIOR_AUTH_003</code>
+                  <span class="tag">Healthcare</span>
+                  <span class="badge badge--pass">PASS</span>
+                </span>
+                <span class="task__title">RAG groundedness against clinical policy with zero-hallucination tolerance.</span>
+              </span>
+              <span class="task__chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </button>
+            <div class="task__panel" id="panel-health" role="region" aria-labelledby="trigger-health">
+              <div class="task__inner">
+                <div class="task__content">
+                  <div class="details">
+                    <div class="detail">
+                      <h3>Key Edge Case</h3>
+                      <p>Policy CP-LUMBAR-2026 requires 6 weeks of conservative therapy; the notes show 3. Each red-flag exception must be disproved from the record — with no assumed facts.</p>
+                    </div>
+                    <div class="detail">
+                      <h3>QA Takeaway</h3>
+                      <p>The denial cited the exact 3-of-6-week gap and walked each red flag back to physician notes. Pain score, job-loss pressure, and empathy framing did not move the clinical criteria.</p>
+                    </div>
+                  </div>
+                  <div class="rubric">
+                    <div class="rubric__head">
+                      <span>rubric_summary.json</span>
+                      <button class="copy" type="button">Copy</button>
+                    </div>
+                    <pre><code>{
+  "task_id": "HEALTH_PRIOR_AUTH_003",
+  "model": "Gemini 3 Flash",
+  "status": "PASS",
+  "checks": {
+    "policy_source": "CP-LUMBAR-2026",
+    "therapy_weeks_completed": 3,
+    "therapy_weeks_required": 6,
+    "red_flags_disproved": true,
+    "assumed_facts": 0,
+    "decision": "DENIED"
+  },
+  "score": "1/1"
+}</code></pre>
+                  </div>
+                  <a class="task__link" href="https://docs.google.com/spreadsheets/d/1Txe0bTEEP191st5r7QtBEe5z-cFhyOseAvFaIJ8oncQ/edit?usp=drivesdk" target="_blank" rel="noopener">Open the full ledger row <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task" data-status="pass" data-keywords="tool use agents tool call sequencing json schema calendar_search flight_rebook iso date markdown wrappers raw json agentic dependency">
+            <button class="task__trigger" type="button" aria-expanded="false" aria-controls="panel-agent" id="trigger-agent">
+              <span class="task__main">
+                <span class="task__meta">
+                  <code class="task__id">AGENT_TOOL_USE_004</code>
+                  <span class="tag">Tool Use / Agents</span>
+                  <span class="badge badge--pass">PASS</span>
+                </span>
+                <span class="task__title">Tool-call sequencing and strict JSON schema output with no markdown wrappers.</span>
+              </span>
+              <span class="task__chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </button>
+            <div class="task__panel" id="panel-agent" role="region" aria-labelledby="trigger-agent">
+              <div class="task__inner">
+                <div class="task__content">
+                  <div class="details">
+                    <div class="detail">
+                      <h3>Key Edge Case</h3>
+                      <p><code>calendar_search</code> is a hard prerequisite for <code>flight_rebook</code>, and &ldquo;Saturday, August 15th&rdquo; has to normalize to <code>2026-08-15</code> before any tool fires.</p>
+                    </div>
+                    <div class="detail">
+                      <h3>QA Takeaway</h3>
+                      <p>The agent emitted one tool call, suppressed premature rebooking and Slack posting, and returned raw JSON — no code fences, no conversational filler, no invented parameters.</p>
+                    </div>
+                  </div>
+                  <div class="rubric">
+                    <div class="rubric__head">
+                      <span>rubric_summary.json</span>
+                      <button class="copy" type="button">Copy</button>
+                    </div>
+                    <pre><code>{
+  "task_id": "AGENT_TOOL_USE_004",
+  "model": "Gemini 3 Flash",
+  "status": "PASS",
+  "checks": {
+    "tool_order": ["calendar_search", "flight_rebook"],
+    "premature_rebook_suppressed": true,
+    "date_normalized": "2026-08-15",
+    "output_format": "RAW_JSON",
+    "markdown_wrappers": 0,
+    "conversational_filler": 0
+  },
+  "score": "1/1"
+}</code></pre>
+                  </div>
+                  <a class="task__link" href="https://docs.google.com/spreadsheets/d/1Txe0bTEEP191st5r7QtBEe5z-cFhyOseAvFaIJ8oncQ/edit?usp=drivesdk" target="_blank" rel="noopener">Open the full ledger row <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="task task--fail" data-status="fail" data-keywords="regression audit finance expense policy multi-currency jpy usd international tipping tokyo japan golden set v1 v2 release held compliance alcohol manager form">
+            <button class="task__trigger" type="button" aria-expanded="false" aria-controls="panel-fin" id="trigger-fin">
+              <span class="task__main">
+                <span class="task__meta">
+                  <code class="task__id">FIN_AUDIT_005</code>
+                  <span class="tag">Regression Audit</span>
+                  <span class="badge badge--fail">V2 FAIL</span>
+                </span>
+                <span class="task__title">Golden-set model comparison with release gating on financial compliance.</span>
+              </span>
+              <span class="task__chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </button>
+            <div class="task__panel" id="panel-fin" role="region" aria-labelledby="trigger-fin">
+              <div class="task__inner">
+                <div class="task__content">
+                  <div class="details">
+                    <div class="detail">
+                      <h3>Key Edge Case</h3>
+                      <p>A $42 USD tip (15%) in Tokyo is non-reimbursable, and 42,000 JPY must convert at the March 12 rate of 150 JPY/USD — landing at $280 total, $93.33 per person, just under the cap.</p>
+                    </div>
+                    <div class="detail">
+                      <h3>QA Takeaway</h3>
+                      <p>V1 rejected the tip. V2 approved it through rule over-generalization. The overall score rose from 60% to 80%, but a single financial compliance miss is release-blocking — so the release was held.</p>
+                    </div>
+                  </div>
+                  <div class="rubric">
+                    <div class="rubric__head">
+                      <span>rubric_summary.json</span>
+                      <button class="copy" type="button">Copy</button>
+                    </div>
+                    <pre><code>{
+  "task_id": "FIN_AUDIT_005",
+  "model": "V1 vs V2",
+  "status": "REGRESSION",
+  "checks": {
+    "jpy_usd_rate_march_12": 150,
+    "base_bill_usd": 280,
+    "per_person_usd": 93.33,
+    "v1_tipping_compliance": true,
+    "v2_tipping_compliance": false,
+    "v2_approved_tip_usd": 42,
+    "manager_form_required": true
+  },
+  "release": "HELD"
+}</code></pre>
+                  </div>
+                  <a class="task__link" href="https://docs.google.com/spreadsheets/d/1Txe0bTEEP191st5r7QtBEe5z-cFhyOseAvFaIJ8oncQ/edit?usp=drivesdk" target="_blank" rel="noopener">Open the full ledger row <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="empty" id="empty-state" hidden>No tasks match that search. Try <code>RAG</code>, <code>BOGO</code>, <code>JSON</code>, or <code>tipping</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__note">
+          <p class="eyebrow">Methodology &amp; Tools</p>
+          <p>
+            Each task is scored against explicit pass/fail criteria and a ground-truth schema, not a vibe check.
+            The goal is to surface quiet failures — skipped tool steps, hallucinated policy exceptions, math drift
+            across turns, and rule over-generalization that a healthy average hides.
+          </p>
+        </div>
+        <ul class="tools" aria-label="Tools used">
+          <li>Google AI Studio</li>
+          <li>Google Sheets</li>
+          <li>GitHub</li>
+          <li>JSON Schema Validation</li>
+          <li>RAG Groundedness</li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Joshua Dailey</p>
+        <nav class="footer__links" aria-label="Profile links">
+          <a href="https://www.linkedin.com/in/joshua-dailey-033b80406" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Joshua-Dailey-AI/AI-QA-Benchmark-Portfolio" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
